@@ -1,5 +1,8 @@
 const request = require('supertest');
 const app = require('../index');
+const pool = require('../db/pool');
+
+afterAll(() => pool.end());
 
 let adminToken;
 let viewerToken;

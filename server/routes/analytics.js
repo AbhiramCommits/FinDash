@@ -57,7 +57,7 @@ router.get('/tca', async (req, res, next) => {
 
   try {
     const result = await pool.query(
-      `SELECT trade_date,
+      `SELECT trade_date::text AS trade_date,
               COALESCE(AVG(slippage_bps), 0) AS avg_slippage_bps,
               COALESCE(AVG(execution_price - benchmark_price), 0) AS avg_price_diff
        FROM trades
