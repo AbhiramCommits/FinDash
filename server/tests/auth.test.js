@@ -1,5 +1,8 @@
 const request = require('supertest');
 const app = require('../index');
+const pool = require('../db/pool');
+
+afterAll(() => pool.end());
 
 describe('POST /api/auth/login', () => {
   it('returns 200 and a token for valid credentials', async () => {
